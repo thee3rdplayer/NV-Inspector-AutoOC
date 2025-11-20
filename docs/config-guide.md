@@ -1,8 +1,12 @@
-NVIDIA Inspector Auto OC – Quick Config Guide
-Guide for safely tweaking GPU overclock offsets and Task Scheduler triggers.
-1. GPU Offsets
+# **NVIDIA Inspector Auto OC – Quick Config Guide**
 
-apply-oc.bat example:
+Guide for safely tweaking GPU overclock offsets and Task Scheduler triggers.
+
+---
+
+## **1. GPU Offsets**
+
+**`apply-oc.bat` example:**
 
 "C:\Programs\NV\Inspector\nvidiaInspector.exe" ^
  -setBaseClockOffset:0,0,135 ^
@@ -10,54 +14,54 @@ apply-oc.bat example:
  -setVoltageOffset:0,0,-106250 ^
  -forcePState:0,2
 
+**Core Offset (`-setBaseClockOffset`)**: GPU ID, P-State, MHz offset
+**Memory Offset (`-setMemoryClockOffset`)**: same format
+**Voltage Offset (`-setVoltageOffset`)**: microvolts (`-106250` = –106.25 mV)
 
-Core Offset (-setBaseClockOffset): GPU ID, P-State, MHz offset
+Increment offsets slowly and test stability as you go.
 
-Memory Offset (-setMemoryClockOffset): same pattern
+---
 
-Voltage Offset (-setVoltageOffset): microvolts (-106250 = –106.25 mV)
+## **2. Task Scheduler Triggers**
 
-Increment slowly and test stability.
-
-2. Task Scheduler Triggers
-
-ApplyOC.xml example:
+**`ApplyOC.xml` example:**
 
 <LogonTrigger>
   <Enabled>true</Enabled>
   <Delay>PT5S</Delay>
 </LogonTrigger>
 
+**`<Delay>`** → delay after logon (`PT5S` = 5 seconds)
+To run at system boot instead of user logon, replace the block with:
 
-<Delay> → delay after logon (PT5S = 5 seconds)
+<BootTrigger>
+  <Enabled>true</Enabled>
+</BootTrigger>
 
-To run at system startup, use <BootTrigger> instead
+**`<RunOnlyIfNetworkAvailable>`** → optional network dependency
 
-<RunOnlyIfNetworkAvailable> → optional gating by network availability
+---
 
-3. Adding Your Windows SID (Required)
+## **3. Adding Your Windows SID (Required)**
 
-The XML task must contain your own SID, not the example one.
-Your repo should ship the XML with:
+The XML task **must** contain *your* Windows SID.
+Your repo should ship the placeholder:
 
 <UserId>REPLACE_WITH_YOUR_SID</UserId>
 
+### **How to get your SID**
 
-To get your SID:
-
-PowerShell
+Run this in PowerShell:
 
 whoami /user
 
+Copy the SID value and replace the placeholder in your XML before importing it into Task Scheduler.
 
-Copy the SID value and replace REPLACE_WITH_YOUR_SID in the XML before importing it.
+---
 
-4. Safety
+## **4. Safety**
 
-Back up your GPU settings
-
-Don’t distribute NVIDIA Inspector binaries
-
-Test offsets slowly; monitor temperatures
-
-Comment batch/XML files for clarity
+* Back up your GPU settings.
+* Do not distribute NVIDIA Inspector binaries.
+* Increase offsets slowly; monitor temperature and stability.
+* Comment batch and XML files to track changes.
