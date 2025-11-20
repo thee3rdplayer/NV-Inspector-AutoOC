@@ -1,0 +1,16 @@
+# Ignore proprietary NVIDIA Inspector binaries
+nvidiaInspector.exe
+
+# Ignore Windows Task Scheduler temp files
+*.job
+*.log
+
+# Ignore user-specific settings
+*.tmp
+*.bak
+
+# Ignore editor-specific files
+*.swp
+*.sublime-project
+*.sublime-workspace
+*.vscode/
