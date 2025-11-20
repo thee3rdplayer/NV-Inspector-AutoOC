@@ -17,7 +17,7 @@ to apply GPU overclock offsets at logon, similar to MSI Afterburner.
 - Only works on Windows with NVIDIA GPUs.  
 - Adjust paths if NVIDIA Inspector is installed elsewhere.  
 - Safe commenting in batch or XML is allowed; see  
-  **[docs/config-guide.md](docs/config-guide.md)**.  
+  [docs/config-guide.md](docs/config-guide.md).  
 
 ## Attribution & Legal
 
